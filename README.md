@@ -1,4 +1,4 @@
-# localsync: Local-First File Synchronization CLI
+# localsync
 
 `localsync` is a command-line tool for efficient, two-way data synchronization between Linux devices. It supports synchronization over an existing local Wi-Fi network (peer-to-peer) or via a physical USB drive. A key feature is its intelligent handling of SQLite database merging.
 
