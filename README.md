@@ -68,7 +68,7 @@ The tool is organized into subcommands. Run `localsync <command> -h` for detaile
 **1. Start a Host:**
 On the machine that will share a directory (e.g., "ServerBox"):
 ```bash
-python localsync.py host /path/to/shared_directory -n "MySharedFiles" -p "your_secret_passphrase"
+python3 localsync.py host /path/to/shared_directory -n "MySharedFiles" -p "your_secret_passphrase"
 ```
 - `/path/to/shared_directory`: The directory you want to make available. This path will be advertised.
 - `-n "MySharedFiles"`: A custom, discoverable name for this host. If omitted, defaults to the machine's hostname.
@@ -79,7 +79,7 @@ The host will remain active and discoverable until you press `Ctrl+C`. Ensure yo
 **2. Find Available Hosts:**
 On another machine (e.g., "ClientLaptop"):
 ```bash
-python localsync.py find
+python3 localsync.py find
 ```
 This will list available `localsync` hosts on the network, including their names, IP addresses, and the shared path they are advertising.
 
@@ -88,12 +88,12 @@ On "ClientLaptop", to sync its `~/my_project_data` with the host named "MyShared
 
 *Push local changes to the host, merging databases with remote changes applied to local, then local pushed back:*
 ```bash
-python localsync.py sync MySharedFiles ~/my_project_data --push --db-merge replicate-changes --db-backup -p "your_secret_passphrase" 
+python3 localsync.py sync MySharedFiles ~/my_project_data --push --db-merge replicate-changes --db-backup -p "your_secret_passphrase" 
 ```
 
 *Pull changes from the host, making the host's database version overwrite the local one if they differ:*
 ```bash
-python localsync.py sync MySharedFiles ~/my_project_data --pull --db-merge b-wins --db-backup -p "your_secret_passphrase"
+python3 localsync.py sync MySharedFiles ~/my_project_data --pull --db-merge b-wins --db-backup -p "your_secret_passphrase"
 ```
 
 ### USB Mode
@@ -103,12 +103,12 @@ Ensure your USB drive is mounted (e.g., at `/media/usbX`).
 
 *Push files from `~/local_docs` to `/media/usbX/backup_docs`, intelligently merging databases by applying USB's changes to local DB before pushing the final result:*
 ```bash
-python localsync.py usb sync ~/local_docs /media/usbX/backup_docs --push --db-merge replicate-changes --db-backup
+python3 localsync.py usb sync ~/local_docs /media/usbX/backup_docs --push --db-merge replicate-changes --db-backup
 ```
 
 *Pull files from USB, making USB database versions overwrite local ones:*
 ```bash
-python localsync.py usb sync ~/local_docs /media/usbX/backup_docs --pull --db-merge usb-wins --db-backup 
+python3 localsync.py usb sync ~/local_docs /media/usbX/backup_docs --pull --db-merge usb-wins --db-backup 
 ```
 
 ### Common Options for `sync` and `usb sync`
@@ -151,4 +151,3 @@ In these cases, the original local file, any local backup created, and the remot
 - More advanced SSH security options for the client (e.g., specific key files, stricter host key checking beyond `AutoAddPolicy`).
 - `localsync host` running its own embedded SSH server via Paramiko (instead of relying on system SSHD), which could allow more integrated passphrase handling for the host itself.
 - Formal packaging as a distributable Python package (e.g., via PyPI using `setup.py` or `pyproject.toml`).
-```
