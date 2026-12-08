@@ -513,9 +513,8 @@ def handle_network_sync(args):
     # Initialize SSH client
     client = paramiko.SSHClient()
     client.load_system_host_keys() # Load system known_hosts
-    # AutoAddPolicy is convenient but less secure. For higher security,
-    # one might implement a custom policy or use RejectPolicy and guide the user.
-    client.set_missing_host_key_policy(paramiko.AutoAddPolicy()) 
+    # Only hosts already in known_hosts are accepted, as with the ssh command that rsync runs.
+    client.set_missing_host_key_policy(paramiko.RejectPolicy())
 
     try:
         # Attempt to connect
@@ -702,6 +701,9 @@ def handle_network_sync(args):
         print("Authentication failed. Please check your passphrase or SSH key setup.")
     except paramiko.SSHException as sshException:
         print(f"Unable to establish SSH connection: {sshException}")
+        if "known_hosts" in str(sshException):
+            print(f"Connect once with 'ssh -p {ssh_port} {ssh_user}@{ssh_host}' to check and accept "
+                  f"the host key, then run the sync again.")
     except FileNotFoundError:
         print(f"Error: The local directory '{args.local_directory}' was not found.")
     except Exception as e:

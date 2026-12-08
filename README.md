@@ -86,6 +86,8 @@ This will list available `localsync` hosts on the network, including their names
 **3. Synchronize with a Host:**
 On "ClientLaptop", to sync its `~/my_project_data` with the host named "MySharedFiles":
 
+The client accepts only a host whose SSH key is already in `~/.ssh/known_hosts`. Before the first sync with a host, connect to it once with `ssh -p PORT user@HOST_IP` (the port and address `find` shows), check the fingerprint and accept it.
+
 *Push local changes to the host, merging databases with remote changes applied to local, then local pushed back:*
 ```bash
 python3 localsync.py sync MySharedFiles ~/my_project_data --push --db-merge replicate-changes --db-backup -p "your_secret_passphrase" 
@@ -148,6 +150,6 @@ In these cases, the original local file, any local backup created, and the remot
 ## Future Considerations (Not Implemented)
 
 - Direct Bluetooth synchronization method.
-- More advanced SSH security options for the client (e.g., specific key files, stricter host key checking beyond `AutoAddPolicy`).
+- More advanced SSH security options for the client (e.g., specific key files).
 - `localsync host` running its own embedded SSH server via Paramiko (instead of relying on system SSHD), which could allow more integrated passphrase handling for the host itself.
 - Formal packaging as a distributable Python package (e.g., via PyPI using `setup.py` or `pyproject.toml`).
